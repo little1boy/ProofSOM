@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+data/
+pool_iot_*.json
+preds_*.jsonl
+fig_data.json
+fig2_data.json
+fig5_data.json
+*.egg-info/
