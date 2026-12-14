@@ -29,7 +29,7 @@ code/                     evaluation and anchoring code
   qdist.py                local label agreement distribution (Fig. 3c)
   calib_case_154538.py    single-flow calibration on the case-study flow
   examples_iot_*_k1.json  per-class medoid examples, seed 13, K = 1
-  figure/                 early figure scripts
+  figure/                 system overview figure
 figure_scripts/           final figure scripts and shared plotting style
 ```
 
