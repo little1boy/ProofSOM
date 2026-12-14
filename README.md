@@ -30,7 +30,7 @@ code/                     evaluation and anchoring code
   calib_case_154538.py    single-flow calibration on the case-study flow
   examples_iot_*_k1.json  per-class medoid examples, seed 13, K = 1
   figure/                 system overview figure
-figure_scripts/           final figure scripts and shared plotting style
+figure_scripts/           figure data preparation and plotting scripts
 ```
 
 ## Requirements
@@ -136,9 +136,8 @@ them, and `stats_preds.py` reports the metrics at the dataset threshold.
 - `nsl_lib.py` provides `load_examples_from_file`, the only symbol the IoT
   pipeline uses. Its remaining entries belong to the NSL-KDD line of
   experiments and raise `NotImplementedError` when called.
-- The figure scripts expect intermediate data files (`fig_data.json`,
-  `fig2_data.json`, `fig5_data.json`) that are produced by `prep_data.py` from
-  the prediction files and are not included here.
+- The plotting scripts read intermediate data derived from the prediction files,
+  which are not included here.
 - Prediction files (`preds_*.jsonl`) are not included. They are produced by
   step 3 above and take roughly 45 to 70 minutes per dataset on an RTX 3070
   8 GB.
