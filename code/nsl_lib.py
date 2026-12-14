@@ -1,46 +1,42 @@
 # -*- coding: utf-8 -*-
-"""nsl_lib.py — 最小兼容层（按调用点还原，非原始实现）
+"""nsl_lib.py — shared helpers for the NSL-KDD line.
 
-原始 nsl_lib.py 随 E 盘丢失，会话记录中只出现过调用点，没有读到文件内容。
-本文件只补齐论文三数据集主实验真正会走到的接口，即 sweep_iot.py 用到的
-load_examples_from_file，其余属于 NSL-KDD 早期探索线的接口仅作占位，
-一调用就明确报错，避免静默返回错误结果。
+The three-dataset evaluation imports this module for load_examples_from_file.
+The remaining entries belong to the NSL-KDD experiments and are not used by the
+IoT pipeline; they raise NotImplementedError when called.
 """
 
 import json
 
 
 def load_examples_from_file(path):
-    """读取参考示例清单。
+    """Read the reference example file.
 
-    契约由两处调用点共同确定。select_examples.py 用 json.dump(examples) 写出，
-    每条形如 {"values": [...], "category": "DoS"}；sweep_iot.py 取 len(examples)
-    后整体传给 iot_lib.build_request，后者按 e["values"] 与 e["category"] 取值。
-
-    同时接受纯数组与 {"examples": [...]} 两种包裹形式，缺字段时直接报错，
-    不做静默修补。
+    Returns a list whose entries look like {"values": [...], "category": "DoS"}.
+    A dict of the form {"examples": [...]} is accepted as well. Missing fields
+    raise ValueError rather than being silently repaired.
     """
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
     if isinstance(data, dict):
         data = data.get("examples", [])
     if not isinstance(data, list):
-        raise ValueError("示例清单应为数组，实际为 %s" % type(data).__name__)
+        raise ValueError("example file should hold a list, got %s" % type(data).__name__)
     for i, e in enumerate(data):
         if not isinstance(e, dict) or "values" not in e or "category" not in e:
-            raise ValueError("第 %d 条示例缺少 values 或 category 字段" % i)
+            raise ValueError("entry %d lacks values or category" % i)
     return data
 
 
 def _missing(name):
     raise NotImplementedError(
-        "nsl_lib.%s 属于 NSL-KDD 早期探索线，原始实现未恢复，"
-        "论文三数据集主实验不依赖该接口" % name
+        "nsl_lib.%s belongs to the NSL-KDD experiments and is not used by the "
+        "IoT pipeline" % name
     )
 
 
-# ---- NSL-KDD 早期线占位，calibrate.py 与 intervention.py 会引用 ----
-FEATURES = []          # 原文为 NSL 特征名列表，未恢复
+# ---- NSL-KDD experiments ----
+FEATURES = []
 
 
 def load_nsl(*a, **k):

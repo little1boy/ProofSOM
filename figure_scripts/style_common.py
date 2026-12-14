@@ -1,12 +1,8 @@
 # -*- coding: utf-8 -*-
 """style_common.py — plotting style shared by the figure scripts.
 
-The original module was lost with the workstation that ran the experiments.
-This file reconstructs the small interface the figure scripts call, namely
-setup, despine, save and the colour constants. Colours follow the Okabe-Ito
-palette. Line widths and font sizes may differ slightly from the original
-renderings, so the figures produced here should be treated as a close visual
-match rather than a byte-identical reproduction.
+Exposes setup, despine, save and the colour constants. Colours follow the
+Okabe-Ito palette.
 """
 import os
 

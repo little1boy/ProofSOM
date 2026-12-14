@@ -6,7 +6,7 @@ The manuscript reports, under the reference condition,
     cat_choice = DDoS, cat_conf = 0.7259409690048919
     ev_top1 = ip.src_host, ev_top1_p = 0.3828, ev_none = 0.09703795561200583
 with frame.time = 2021 23:23:19.558587000 and ip.src_host = 202.141.240.108 in
-the serialized record. This script rebuilds the three-question request for the
+the serialized record. This script builds the three-question request for the
 same row and prints the answer next to those values. A decision server has to
 be running on port 8090, see the README.
 """

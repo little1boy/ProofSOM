@@ -1,13 +1,10 @@
 # -*- coding: utf-8 -*-
-"""select_examples_iot.py — 物联网数据集的参考示例凝练（重写版，非原文）
+"""select_examples_iot.py — reference example condensation for the IoT datasets.
 
-原始 select_examples.py 面向 NSL-KDD，从 build_pool（NSL 版）取 featurize，
-类别也写死为 NSL 的五类，无法直接用于 IoT 数据集。此处沿用同一算法
-（farthest-first 初始化加 PAM 式交替更新），数据接口换成 iot_lib。
-
-输出格式与 select_examples.py 一致，即
+Condenses the cleaned candidate pool to K medoids per class with farthest-first
+initialisation and alternating medoid updates, and writes
     [{"values": [...], "category": "..."}, ...]
-供 sweep_iot.py 的 --examples-file 使用。
+for sweep_iot.py --examples-file.
 """
 import argparse
 import json

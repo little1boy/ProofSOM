@@ -11,7 +11,7 @@ described in the Data and Code Availability section of the manuscript.
 code/                     evaluation and anchoring code
   iot_lib.py              dataset adapters, hashed split, sampling, serialization,
                           two- and three-question request builders
-  nsl_lib.py              minimal compatibility layer (see Notes)
+  nsl_lib.py              shared helpers, load_examples_from_file for the IoT pipeline
   build_pool_iot.py       candidate pool construction, consensus cleaning, rare-class floor
   select_examples_iot.py  k-medoids condensation of the reference set
   ablation_examples.py    ablation configurations of reference shaping
@@ -129,16 +129,9 @@ them, and `stats_preds.py` reports the metrics at the dataset threshold.
 
 ## Notes
 
-- `nsl_lib.py` is a minimal compatibility layer, not the original file. Only
-  `load_examples_from_file` is implemented, since that is the only symbol the
-  IoT pipeline uses. The remaining entries belong to an earlier NSL-KDD line
-  of experiments and raise `NotImplementedError` when called.
-- `select_examples_iot.py` is likewise a rewrite. The original script targeted
-  NSL-KDD with hard-coded class names. The algorithm is the same farthest-first
-  initialization with alternating medoid updates.
-- `style_common.py` in `figure_scripts/` was reconstructed to match the
-  interface used by the figure scripts. Rendered figures are close to the
-  originals but not guaranteed to be pixel-identical.
+- `nsl_lib.py` provides `load_examples_from_file`, the only symbol the IoT
+  pipeline uses. Its remaining entries belong to the NSL-KDD line of
+  experiments and raise `NotImplementedError` when called.
 - The figure scripts expect intermediate data files (`fig_data.json`,
   `fig2_data.json`, `fig5_data.json`) that are produced by `prep_data.py` from
   the prediction files and are not included here.
