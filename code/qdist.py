@@ -1,22 +1,24 @@
 # -*- coding: utf-8 -*-
-"""统计候选池的 q(x) 分布，回应 R2-1(iii)。
+"""Local label agreement distribution on the candidate pool (Fig. 3c).
 
-按 Alg.1 的流程，先取各类候选（seed 13，每类 cap 1000）合成一个池，
-在整池上算 k=10 邻域，再按类统计一致度。只在单类内部算会得到全 1，
-那样没有意义。
+Following Algorithm 1, candidates of all classes are sampled with seed 13 and
+capped at 1000 per class, featurized, and the k = 10 neighbourhood is computed
+over the whole pool before agreement is summarized per class. Computing the
+neighbourhood inside a single class would give 1 for every candidate and would
+not show the class-boundary effect the figure is meant to report.
 """
 import json
 import os
 import random
 import sys
 
-DATA = r"D:\workbuddy text\proofsom\代码\data"
-CODE2 = r"D:\workbuddy text\proofsom\代码\code2"
-sys.path.insert(0, CODE2)
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+DATA = os.path.join(os.path.dirname(HERE), "data")
 os.chdir(DATA)
 
-import numpy as np
-import iot_lib as I
+import numpy as np  # noqa: E402
+import iot_lib as I  # noqa: E402
 
 CAP, KNN, SEED = 1000, 10, 13
 rng = random.Random(SEED)
@@ -48,8 +50,8 @@ for lo in range(0, n, CH):
 q = np.array([sum(1 for j in nn[i] if rows[j]["category"] == rows[i]["category"]) / KNN
               for i in range(n)])
 
-print("池共 %d 条，k=%d" % (n, KNN))
-print("全体 q 均值 %.4f 标准差 %.4f" % (q.mean(), q.std()))
+print("pool of %d candidates, k = %d" % (n, KNN))
+print("q mean %.4f sd %.4f" % (q.mean(), q.std()))
 print("  q=1.0 %.3f | q>=0.8 %.3f | 0.5<=q<0.8 %.3f | q<0.5 %.3f"
       % ((q == 1).mean(), (q >= 0.8).mean(),
          ((q >= 0.5) & (q < 0.8)).mean(), (q < 0.5).mean()))
@@ -65,8 +67,8 @@ for c in ["DDoS", "malware"]:
     if len(qc) == 0:
         continue
     print()
-    print("%s 类 %d 条" % (c, len(qc)))
-    print("  均值 %.4f  中位 %.2f  最小 %.2f" % (qc.mean(), np.median(qc), qc.min()))
+    print("%s class, %d candidates" % (c, len(qc)))
+    print("  mean %.4f  median %.2f  min %.2f" % (qc.mean(), np.median(qc), qc.min()))
     print("  q>=0.8 %.3f | 0.5<=q<0.8 %.3f | q<0.5 %.3f"
           % ((qc >= 0.8).mean(), ((qc >= 0.5) & (qc < 0.8)).mean(), (qc < 0.5).mean()))
     out[c] = {"n": int(len(qc)), "mean": float(qc.mean()),
@@ -79,5 +81,5 @@ for c in ["DDoS", "malware"]:
         if h:
             print("    %.1f-%.1f %4d %s" % (edges[i], edges[i + 1], h, "#" * int(h / 5)))
 
-json.dump(out, open(os.path.join(CODE2, "qdist.json"), "w"), indent=1)
+json.dump(out, open(os.path.join(HERE, "qdist.json"), "w"), indent=1)
 print("\nsaved qdist.json")
