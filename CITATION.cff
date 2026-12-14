@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the accompanying manuscript."
+title: "ProofSOM: Reference Condition Shaping and Deterministic Evidence Anchoring for Auditable Edge Traffic Decisions"
+authors:
+  - family-names: Gu
+    given-names: Yuheng
+  - family-names: Yuan
+    given-names: Qingjun
+  - family-names: Ding
+    given-names: Yaoling
+  - family-names: Lu
+    given-names: Siqi
+  - family-names: Meng
+    given-names: Qianwei
+  - family-names: Wang
+    given-names: Yongjuan
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/little1boy/ProofSOM"
+keywords:
+  - network forensics
+  - IoT traffic
+  - evidence anchoring
+  - few-shot detection

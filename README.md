@@ -5,6 +5,10 @@ edge traffic decisions. This repository holds the evaluation code, the
 anchoring implementation, the data-split configuration and the figure scripts
 described in the Data and Code Availability section of the manuscript.
 
+## Authors
+
+Yuheng Gu, Qingjun Yuan, Yaoling Ding, Siqi Lu, Qianwei Meng, Yongjuan Wang
+
 ## Layout
 
 ```
