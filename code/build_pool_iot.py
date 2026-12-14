@@ -66,13 +66,16 @@ def main():
         for j in range(hi - lo):
             d2[j, lo + j] = np.inf
         nn[lo:hi] = np.argsort(d2, axis=1)[:, :KNN]
-    tau = 0.8 if n >= 500 else 0.5
+    # Two-level threshold per class pool as in Alg. 1: tau_hi when the class
+    # pool holds at least 500 candidates, tau_lo otherwise.
+    cat_size = {c: len(pool[c]) for c in cats}
     keep = {}
     for i in range(n):
         frac = sum(1 for j in nn[i] if dedup[j]["category"] == dedup[i]["category"]) / KNN
         keep[dedup[i]["idx"]] = frac
-    kept_idx = [r["idx"] for r in dedup if keep[r["idx"]] >= tau]
-    print(f"after consensus (tau={tau}): {len(kept_idx)}")
+    kept_idx = [r["idx"] for r in dedup
+                if keep[r["idx"]] >= (0.8 if cat_size[r["category"]] >= 500 else 0.5)]
+    print(f"after consensus (per-class tau, kept {len(kept_idx)} of {n}): {len(kept_idx)}")
 
     # 稀有类保底: 每类按一致率取 top-10
     by_cat = collections.defaultdict(list)
